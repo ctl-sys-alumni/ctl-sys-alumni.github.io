@@ -1,5 +1,5 @@
 baseURL: https://example.org/   # 公開先が決まったら書き換える（GitHub Pages では Actions が自動で上書き）
-title: 制御・システム同窓会
+title: 制御・システム待兼会
 languageCode: ja
 defaultContentLanguage: ja
 timeZone: Asia/Tokyo
@@ -11,7 +11,8 @@ markup:
     extensions:
       cjk: {enable: true, eastAsianLineBreaks: true}
 params:
-  description: 大阪大学基礎工学部 制御工学科・システム工学科・電子システム学コース・知能システム学コースの卒業生と教員の同窓会です。
+  formerName: 制御・システム同窓会   # 旧称。併記をやめるときはこの行を消す
+  description: 大阪大学基礎工学部 制御工学科・システム工学科・電子システム学コース・知能システム学コースの卒業生と教職員の会です（旧称 制御・システム同窓会）。
 menus:
   main:
     - {name: お知らせ, pageRef: /news, weight: 1}
@@ -20,4 +21,4 @@ menus:
     - {name: 研究室, pageRef: /labs, weight: 4}
     - {name: アーカイブ, pageRef: /archive, weight: 5}
     - {name: リンク, pageRef: /links, weight: 6}
-    - {name: 問い合わせ, pageRef: /contact, weight: 7}
+    - {name: 入会・問い合わせ, pageRef: /contact, weight: 7}

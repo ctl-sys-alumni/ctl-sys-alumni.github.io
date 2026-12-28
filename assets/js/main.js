@@ -9,7 +9,9 @@ btn.addEventListener('click', () => {
 // メールアドレスは HTML に直接書かず、表示時に組み立てる（自動収集よけ）
 document.querySelectorAll('.mail').forEach(el => {
   const a = document.createElement('a'), addr = el.dataset.u + '@' + el.dataset.h;
-  a.href = 'mailto:' + addr;
+  const q = ['subject', 'body'].filter(k => el.dataset[k])
+    .map(k => k + '=' + encodeURIComponent(el.dataset[k].replace(/\n/g, '\r\n')));
+  a.href = 'mailto:' + addr + (q.length ? '?' + q.join('&') : '');
   a.textContent = addr;
   el.replaceChildren(a);
 });

@@ -1,6 +1,6 @@
 <footer class="site-footer">
   <div class="wrap">
-    <p class="footer-name">制御・システム同窓会</p>
+    <p class="footer-name">{{ site.Title }}{{ with site.Params.formerName }}<small>（旧称 {{ . }}）</small>{{ end }}</p>
     {{ partial "address.html" . }}
   </div>
 </footer>
