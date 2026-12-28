@@ -1,0 +1,8 @@
+{{ define "main" }}
+<div class="wrap page">
+  <h1>{{ .Title }}</h1>
+  {{- range .Pages.GroupByDate "2006" }}
+  <section class="year"><h2>{{ .Key }}年</h2>{{ partial "news-list.html" .Pages }}</section>
+  {{- end }}
+</div>
+{{ end }}

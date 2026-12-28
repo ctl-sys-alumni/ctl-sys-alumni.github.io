@@ -1,0 +1,23 @@
+baseURL: https://example.org/   # 公開先が決まったら書き換える（GitHub Pages では Actions が自動で上書き）
+title: 制御・システム同窓会
+languageCode: ja
+defaultContentLanguage: ja
+timeZone: Asia/Tokyo
+hasCJKLanguage: true
+enableRobotsTXT: true
+disableKinds: [taxonomy, term]
+markup:
+  goldmark:
+    extensions:
+      cjk: {enable: true, eastAsianLineBreaks: true}
+params:
+  description: 大阪大学基礎工学部 制御工学科・システム工学科・電子システム学コース・知能システム学コースの卒業生と教員の同窓会です。
+menus:
+  main:
+    - {name: お知らせ, pageRef: /news, weight: 1}
+    - {name: 組織と沿革, pageRef: /about, weight: 2}
+    - {name: 期別情報, pageRef: /classes, weight: 3}
+    - {name: 研究室, pageRef: /labs, weight: 4}
+    - {name: アーカイブ, pageRef: /archive, weight: 5}
+    - {name: リンク, pageRef: /links, weight: 6}
+    - {name: 問い合わせ, pageRef: /contact, weight: 7}

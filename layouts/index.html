@@ -1,0 +1,27 @@
+{{ define "main" }}
+{{- $news := (where site.RegularPages "Section" "news").ByDate.Reverse }}{{ $first := index $news 0 }}
+<section class="wrap intro">
+  <h1>制御工学科から、<br>知能システム学コースまで。</h1>
+  <p>大阪大学基礎工学部に1962年に生まれた制御工学科。その後のシステム工学科、電子システム学コース、知能システム学コースとあわせて、卒業生と教員をつなぐ同窓会です。</p>
+</section>
+<section class="wrap home-news">
+  <h2>お知らせ</h2>
+  <div class="cols">
+    {{- with $first }}
+    <a class="featured" href="{{ .RelPermalink }}">
+      {{- $p := . }}{{ with .Params.image }}{{ with $p.Resources.Get . }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $p.Params.imageAlt }}">{{ end }}{{ end }}
+      {{ partial "date.html" . }}<strong>{{ .Title }}</strong>
+    </a>
+    {{- end }}
+    <div>{{ partial "news-list.html" (first 5 (after 1 $news)) }}
+    <p class="more"><a href="{{ "news/" | relURL }}">お知らせの一覧（{{ len $news }}件）</a></p></div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <h2>研究室の系譜</h2>
+    {{ partial "lineage.html" . }}
+    <p class="more"><a href="{{ "labs/" | relURL }}">研究室の一覧</a></p>
+  </div>
+</section>
+{{ end }}

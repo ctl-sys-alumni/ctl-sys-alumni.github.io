@@ -1,0 +1,8 @@
+{{- $L := site.Data.labs }}
+<h2 id="current">現在の研究室</h2>
+{{- range $L.divisions }}
+<h3>{{ .name }}</h3>
+<ul class="lab-list">{{ range .lines }}{{ with .current }}<li>{{ if .url }}<a href="{{ .url }}">{{ .name }}研究室</a>{{ else }}{{ .name }}研究室{{ end }}</li>{{ end }}{{ end }}</ul>
+{{- end }}
+<h2 id="past">過去の研究室</h2>
+<ul class="lab-list">{{ range $L.past }}<li>{{ .name }}研究室{{ with .note }}<small>{{ . }}</small>{{ end }}</li>{{ end }}</ul>

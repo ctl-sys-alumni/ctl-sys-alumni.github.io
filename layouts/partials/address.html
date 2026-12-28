@@ -1,0 +1,7 @@
+{{- with site.Data.contact }}
+<address>
+  {{ .postal }} {{ .address }}<br>{{ .office }}<br>
+  電話 {{ .tel }}（{{ .telNote }}）<br>FAX {{ .fax }}<br>
+  メール <span class="mail" data-u="{{ .mailUser }}" data-h="{{ .mailHost }}">{{ .mailUser }}（アットマーク）{{ .mailHost }}</span>
+</address>
+{{- end }}

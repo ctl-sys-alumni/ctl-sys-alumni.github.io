@@ -1,0 +1,13 @@
+{{- $C := site.Data.classes }}
+<div class="classes">
+{{- range $d := seq 0 (div $C.latest 10) }}
+{{- $a := cond (eq $d 0) 1 (mul $d 10) }}{{ $b := math.Min (add (mul $d 10) 9) $C.latest | int }}
+<table><caption>{{ if eq $a $b }}{{ $a }}期{{ else }}{{ $a }}〜{{ $b }}期{{ end }}</caption>
+<thead><tr><th scope="col">期</th><th scope="col">卒業</th><th scope="col">学年幹事</th></tr></thead><tbody>
+{{- range $n := seq $a $b }}{{ $y := add 1965 $n }}
+{{- $era := printf "昭和%d" (sub $y 1925) }}{{ if ge $y 2020 }}{{ $era = printf "令和%d" (sub $y 2018) }}{{ else if eq $y 1989 }}{{ $era = "平成元" }}{{ else if gt $y 1989 }}{{ $era = printf "平成%d" (sub $y 1988) }}{{ end }}
+<tr><th scope="row">{{ $n }}期</th><td>{{ $y }}（{{ $era }}）年3月</td><td>{{ index $C.reps (string $n) }}</td></tr>
+{{- end }}
+</tbody></table>
+{{- end }}
+</div>

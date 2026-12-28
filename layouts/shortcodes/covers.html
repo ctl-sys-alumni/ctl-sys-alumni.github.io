@@ -1,0 +1,1 @@
+<ul class="covers">{{ range .Page.Resources.Match (.Get 0) }}<li><img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" loading="lazy" alt=""><span>{{ .Title }}</span></li>{{ end }}</ul>

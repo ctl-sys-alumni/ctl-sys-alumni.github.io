@@ -1,0 +1,48 @@
+# 系譜図と研究室ページの元データ。from は担当開始年
+axis: {from: 1960, to: 2030}
+divisions:
+  - name: システム科学領域
+    lines:
+      - current: {name: 多田隈建二郎, url: "https://sites.google.com/pumech.sys.es.osaka-u.ac.jp/index/home"}
+        heads: [{name: 藤澤, from: 1964}, {name: 須田, from: 1975}, {name: 藤井, from: 1995}, {name: 大塚, from: 2007}, {name: 細田, from: 2014}, {name: 多田隈, from: 2024}]
+      - current: {name: 吉野幸一郎, url: "https://www.dis.sys.es.osaka-u.ac.jp/"}
+        heads: [{name: 坂和, from: 1966}, {name: 木村, from: 1994, end: true}, {name: 井上, from: 1996, below: true}, {name: 藤重, from: 1997}, {name: 飯國, from: 2003}, {name: 吉野, from: 2026}]
+      - current: {name: 吉川雄一郎, url: "https://soro.sys.es.osaka-u.ac.jp/"}
+        heads: [{name: 新井, from: 1997}, {name: 長井, from: 2018}, {name: 吉川, from: 2025}]
+      - current: {name: 石黒浩}
+        heads: [{name: 白江, from: 1963}, {name: 谷内田, from: 1993}, {name: 石黒, from: 2009}]
+        branch: {name: 辻, from: 1970, to: 1993}
+      - current: {name: 岩井大輔, url: "https://www.xr.sys.es.osaka-u.ac.jp/"}
+        heads: [{name: 櫻井, from: 1964}, {name: 井口, from: 1984}, {name: 佐藤, from: 2003}, {name: 岩井, from: 2025}]
+      - current: {name: 原田研介, url: "https://www.roboticmanipulation.org/"}
+        heads: [{name: 西田, from: 1995}, {name: 原田, from: 2016}]
+  - name: 社会システム数理領域
+    lines:
+      - current: {name: 乾口雅弘, url: "https://www-inulab.sys.es.osaka-u.ac.jp/"}
+        heads: [{name: 田村, from: 1993}, {name: 乾口, from: 2003}]
+      - current: {name: 櫻間一徳, url: "https://www.cis.sys.es.osaka-u.ac.jp/"}
+        heads: [{name: 潮, from: 1997}, {name: 櫻間, from: 2024}]
+past:
+  - {name: 新井健生}
+  - {name: 飯國洋二}
+  - {name: 井口征士}
+  - {name: 井上雄二郎}
+  - {name: 潮俊光}
+  - {name: 大塚敏之}
+  - {name: 笠井健}
+  - {name: 嵩忠雄, note: 平成19年3月18日逝去}
+  - {name: 木村英紀}
+  - {name: 坂和愛幸, note: 平成12年2月23日逝去}
+  - {name: 櫻井良文, note: 平成24年6月21日逝去}
+  - {name: 佐藤宏介}
+  - {name: 白江公輔}
+  - {name: 須田信英, note: 平成22年2月6日逝去}
+  - {name: 田村坦之}
+  - {name: 辻三郎, note: 令和5年1月5日逝去}
+  - {name: 長井隆行}
+  - {name: 西田正吾}
+  - {name: 藤井隆雄}
+  - {name: 藤澤俊男}
+  - {name: 藤重悟}
+  - {name: 細田耕}
+  - {name: 谷内田正彦}

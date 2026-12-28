@@ -1,0 +1,5 @@
+<ul class="news-list">
+{{- range . }}
+  <li><a href="{{ .RelPermalink }}">{{ partial "date.html" . }}<span class="t">{{ .Title }}</span></a></li>
+{{- end }}
+</ul>

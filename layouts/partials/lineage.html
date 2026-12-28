@@ -1,0 +1,29 @@
+{{- /* data/labs.yaml から系譜図(SVG)を描く。横軸は西暦の等間隔 */ -}}
+{{- $L := site.Data.labs }}{{ $x0 := $L.axis.from }}{{ $px := 13 }}{{ $now := add time.Now.Year 1 }}{{ $w := mul (sub $L.axis.to $x0) $px }}
+{{- $rh := 58 }}{{ $top := 34 }}
+{{- $h := $top }}{{ range $L.divisions }}{{ $h = add $h 34 }}{{ range .lines }}{{ $h = add $h $rh }}{{ if .branch }}{{ $h = add $h 44 }}{{ end }}{{ end }}{{ end }}
+<figure class="lineage">
+<div class="scroll" tabindex="0" role="group" aria-label="研究室の系譜図（横にスクロールできます）">
+<svg viewBox="-10 0 {{ add $w 40 }} {{ $h }}" width="{{ add $w 40 }}" height="{{ $h }}" role="img" aria-label="1960年代から現在の8研究室までの、担当教授の移り変わり">
+{{- range seq 0 10 (sub $L.axis.to $x0) }}{{ $x := add 10 (mul . $px) }}
+<line class="grid" x1="{{ $x }}" x2="{{ $x }}" y1="24" y2="{{ $h }}"/><text class="yr" x="{{ $x }}" y="15">{{ add $x0 . }}</text>
+{{- end }}
+{{- $y := $top }}
+{{- range $L.divisions }}
+<text class="div" x="10" y="{{ add $y 20 }}">{{ .name }}</text>{{ $y = add $y 34 }}
+{{- range .lines }}
+{{- with .branch }}{{ $a := add 10 (mul (sub .from $x0) $px) }}{{ $b := add 10 (mul (sub .to $x0) $px) }}
+<path class="ln br" d="M{{ $a }} {{ add $y 26 }}H{{ sub $b 34 }}C{{ sub $b 12 }} {{ add $y 26 }} {{ sub $b 22 }} {{ add $y 70 }} {{ $b }} {{ add $y 70 }}"/><circle class="pt" cx="{{ $a }}" cy="{{ add $y 26 }}" r="5"/><text class="nm" x="{{ sub $a 4 }}" y="{{ add $y 15 }}">{{ .name }} <tspan>{{ .from }}</tspan></text>
+{{- $y = add $y 44 }}{{ end }}
+{{- $n := len .heads }}{{ $s := index .heads 0 }}{{ $e := index .heads (sub $n 1) }}
+{{- $xs := add 10 (mul (sub $s.from $x0) $px) }}{{ $xe := add 10 (mul (sub $e.from $x0) $px) }}{{ $cy := add $y 26 }}
+<path class="ln" d="M{{ $xs }} {{ $cy }}H{{ $xe }}"/><path class="ln now" d="M{{ $xe }} {{ $cy }}H{{ add 10 (mul (sub $now $x0) $px) }}"/>
+{{- range $i, $p := .heads }}{{ $x := add 10 (mul (sub .from $x0) $px) }}{{ $last := eq (add $i 1) $n }}
+<circle class="pt{{ if $last }} now{{ end }}" cx="{{ $x }}" cy="{{ $cy }}" r="{{ if $last }}7{{ else }}5{{ end }}"/><text class="nm{{ if $last }} now{{ end }}" x="{{ if .end }}{{ add $x 8 }}{{ else }}{{ sub $x 4 }}{{ end }}"{{ if .end }} text-anchor="end"{{ end }} y="{{ if .below }}{{ add $cy 20 }}{{ else }}{{ sub $cy 11 }}{{ end }}">{{ .name }} <tspan>{{ .from }}</tspan></text>
+{{- end }}
+{{- $y = add $y $rh }}
+{{- end }}{{ end }}
+</svg>
+</div>
+<figcaption>点は各教員が研究室の担当を始めた年です。教員の交代に沿って整理したもので、研究内容の直接の継承を表すとは限りません。</figcaption>
+</figure>
