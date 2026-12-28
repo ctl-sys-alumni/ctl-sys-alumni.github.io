@@ -9,7 +9,7 @@ divisions:
         heads: [{name: 坂和, from: 1966}, {name: 木村, from: 1994, end: true}, {name: 井上, from: 1996, below: true}, {name: 藤重, from: 1997}, {name: 飯國, from: 2003}, {name: 吉野, from: 2026}]
       - current: {name: 吉川雄一郎, url: "https://soro.sys.es.osaka-u.ac.jp/"}
         heads: [{name: 新井, from: 1997}, {name: 長井, from: 2018}, {name: 吉川, from: 2025}]
-      - current: {name: 石黒浩}
+      - current: {name: 石黒浩, url: "https://www.irl.sys.es.osaka-u.ac.jp/"}
         heads: [{name: 白江, from: 1963}, {name: 谷内田, from: 1993}, {name: 石黒, from: 2009}]
         branch: {name: 辻, from: 1970, to: 1993}
       - current: {name: 岩井大輔, url: "https://www.xr.sys.es.osaka-u.ac.jp/"}
