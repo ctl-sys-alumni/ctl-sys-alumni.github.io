@@ -21,4 +21,4 @@ menus:
     - {name: 研究室, pageRef: /labs, weight: 4}
     - {name: アーカイブ, pageRef: /archive, weight: 5}
     - {name: リンク, pageRef: /links, weight: 6}
-    - {name: 入会・問い合わせ, pageRef: /contact, weight: 7}
+    - {name: 会員・問い合わせ, pageRef: /contact, weight: 7}

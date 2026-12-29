@@ -2,7 +2,7 @@
 {{- $news := (where site.RegularPages "Section" "news").ByDate.Reverse }}{{ $first := index $news 0 }}
 <section class="wrap intro">
   <h1>制御工学科から、<br>知能システム学コースまで。</h1>
-  <p>大阪大学基礎工学部に1962年に生まれた制御工学科。その後のシステム工学科、電子システム学コース、知能システム学コースとあわせて、卒業生と教職員をつなぐ会です。{{ with site.Params.formerName }}「{{ . }}」から名称を改めました。{{ end }}</p>
+  <p>大阪大学基礎工学部に1962年に生まれた制御工学科。その後のシステム工学科、電子システム学コース、知能システム学コースとあわせて、卒業生と教職員をつなぐ会です。ゆかりのある方はどなたも会員で、入会の手続きは要りません。{{ with site.Params.formerName }}「{{ . }}」から名称を改めました。{{ end }}</p>
 </section>
 <section class="wrap home-news">
   <h2>お知らせ</h2>
