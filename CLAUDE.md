@@ -9,6 +9,7 @@ Hugo（extended v0.145.0、テーマ無し）。`main` に push すると GitHub
   - `image: image.jpg` と `imageAlt` … 記事の写真。人物の肖像は `portrait: true`（右寄せの小さい表示）
   - `photo-01.jpg`, `photo-02.jpg` … 置くだけで写真一覧になる
   - `files: [{file: xxx.pdf, label: 表示名}]` … 添付ファイル
+  - トップで大きく出るのは `image` のある最新の記事。画像のない記事は右の一覧に並ぶ
   - 日付の代わりに文字を出すときは `dateLabel`
   - 日時や場所は定義リスト（`日時` の次の行に `: 内容`）で書く
 - **役員** `data/officers.yaml`、**学年幹事と最新の期** `data/classes.yaml`、**研究室と系譜図** `data/labs.yaml`、**連絡先** `data/contact.yaml`

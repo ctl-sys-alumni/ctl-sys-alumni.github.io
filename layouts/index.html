@@ -1,5 +1,7 @@
 {{ define "main" }}
-{{- $news := (where site.RegularPages "Section" "news").ByDate.Reverse }}{{ $first := index $news 0 }}
+{{- $news := (where site.RegularPages "Section" "news").ByDate.Reverse }}
+{{- /* 大きく出すのは写真のある最新の記事。残りは新しい順に右の一覧へ */ -}}
+{{- $first := index $news 0 }}{{ with where $news "Params.image" "ne" nil }}{{ $first = index . 0 }}{{ end }}
 <section class="wrap intro">
   <h1>制御工学科から、<br>知能システム学コースまで。</h1>
   <p>大阪大学基礎工学部に1962年に生まれた制御工学科。その後のシステム工学科、電子システム学コース、知能システム学コースとあわせて、卒業生と教職員をつなぐ会です。ゆかりのある方はどなたも会員で、入会の手続きは要りません。{{ with site.Params.formerName }}「{{ . }}」から名称を改めました。{{ end }}</p>
@@ -13,7 +15,7 @@
       {{ partial "date.html" . }}<strong>{{ .Title }}</strong>
     </a>
     {{- end }}
-    <div>{{ partial "news-list.html" (first 5 (after 1 $news)) }}
+    <div>{{ partial "news-list.html" (first 5 (complement (slice $first) $news)) }}
     <p class="more"><a href="{{ "news/" | relURL }}">お知らせの一覧（{{ len $news }}件）</a></p></div>
   </div>
 </section>
