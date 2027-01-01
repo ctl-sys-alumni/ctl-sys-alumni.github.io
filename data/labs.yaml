@@ -22,6 +22,7 @@ divisions:
         heads: [{name: 田村, from: 1993}, {name: 乾口, from: 2003}]
       - current: {name: 櫻間一徳, url: "https://www.cis.sys.es.osaka-u.ac.jp/"}
         heads: [{name: 潮, from: 1997}, {name: 櫻間, from: 2024}]
+# 兼任講座の期間は「とらじぇくとり 創立50周年記念」の電話番号簿に載っている年度
 past:
   - {name: 新井健生}
   - {name: 飯國洋二}
@@ -39,10 +40,12 @@ past:
   - {name: 須田信英}
   - {name: 田村坦之}
   - {name: 辻三郎}
+  - {name: 豊田順一, note: 産業科学研究所・兼任講座（1995〜2001年度）}
   - {name: 長井隆行}
   - {name: 西田正吾}
   - {name: 藤井隆雄}
   - {name: 藤澤俊男}
   - {name: 藤重悟}
   - {name: 細田耕}
+  - {name: 溝口理一郎, note: 産業科学研究所・兼任講座（1995〜2004年度）}
   - {name: 谷内田正彦}
